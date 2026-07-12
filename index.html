@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productive Hub</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="beforeLogin">
+        <div id="register" class="register">
+            <h2>Create Account</h2>
+            <p>Join Productive Hub </p>
+            <form id="registerform" method="post">
+                <div class="register_form">
+                    <label for="">Choose a Username</label>
+                    <input type="text" name="username">
+                </div>
+                <div class="register_form">
+                    <label for="">Password</label>
+                    <input type="password" name="password" required>
+                </div>
+                <div class="register_form submit_btn">
+                    <input type="submit" name="register" id="registerSubmit" placeholder="Register">
+                </div>
+            </form>
+            <p>Already have an account?
+                <span id="login_btn"> Login</span>
+            </p>
+        </div>
+
+        <!-- login section -->
+        <div id="login" class="login">
+            <h2>Welcome Back</h2>
+            <p>Login to Productive Hub </p>
+            <form id="loginform" method="post">
+                <div class="login_form">
+                    <label for="">Username</label>
+                    <input type="text" name="username">
+                </div>
+                <div class="login_form">
+                    <label for="">Password</label>
+                    <input type="text" name="password">
+                </div>
+                <div class="login_form submit_btn">
+                    <input type="submit" name="submit" id="loginSubmit">
+                </div>
+            </form>
+            <p>Don`t have an Account?
+                <span id="register_btn"> Register</span>
+
+            </p>
+        </div>
+    </div>
+
+    <div class="afterLogin">
+        <div class="navigation">
+            <div class="timeandweather">
+                <p class="showtime">time</p>
+                <div id="themediv">
+                    <h4>Theme</h4>
+                    <select name="" id="theme">
+
+                        <option value="light" id="light">Light</option>
+                        <option value="dark" id="dark">Dark</option>
+                        <option value="warm" id="warm">Warm</option>
+                        <option value="auto" id="auto">Auto</option>
+                    </select>
+
+                </div>
+            </div>
+            <div class="userandbtn">
+                <h3 class="show_username">hello user</h3>
+                <button class="out">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+        <div class="sidebar">
+            <div class="logo">
+                <h2> Productive Hub</h2>
+                <div class="options">
+                    <p class="dashboard">Dashboard</p>
+                    <p class="daily_goal">Daily Goal</p>
+                    <p class="daily_planer">Daily Planner</p>
+                    <p class="todos">Todos</p>
+                    <p class="pomodoro_timer">Pomodoro Timer</p>
+                    <p class="setting">Setting</p>
+
+                </div>
+                <div class="logout">
+                    <button class="out">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="home">
+            <!-- pomodoro Popup -->
+
+            <div class="pomodoro_form">
+
+                <form id="pomodoroform">
+                    <div>
+                        <h2>Start Focus Session </h2>
+                        <button type="button" class="closeBtn">×</button>
+                    </div>
+
+                    <input type="text" name="subject" placeholder="What are you working on?">
+
+                    <button type="submit">
+                        Start Pomodoro
+                    </button>
+
+                </form>
+
+            </div>
+            <!-- planner Popup -->
+
+            <div class="planner_popup">
+
+                <form id="plannerForm">
+
+                    <div class="planer_header">
+                        <h2>Add Daily Planner</h2>
+                        <button type="button" class="planer_closeBtn">×</button>
+                    </div>
+
+                    <input type="text" name="title" placeholder="Planner Title" required>
+
+                    <textarea name="description" placeholder="Description" rows="4"></textarea>
+
+                    <input type="date" name="date" required>
+
+                    <div class="time_box">
+
+                        <div>
+
+                            <label>Start Time</label>
+
+                            <input type="time" name="startTime" required>
+
+                        </div>
+
+                        <div>
+
+                            <label>End Time</label>
+
+                            <input type="time" name="endTime" required>
+
+                        </div>
+
+                    </div>
+
+                    <select name="priority">
+
+                        <option value="High">
+                            High Priority
+                        </option>
+
+                        <option value="Medium">
+                            Medium Priority
+                        </option>
+
+                        <option value="Low">
+                            Low Priority
+                        </option>
+
+                    </select>
+
+                    <button type="submit">
+
+                        Save Planner
+
+                    </button>
+
+                </form>
+
+            </div>
+            <!-- todo Popup -->
+
+            <div class="todo_popup">
+
+                <div class="todo_box">
+
+                    <div class="todo_header">
+                        <h2>➕ Add Todo</h2>
+                        <button class="todo_closeBtn">✕</button>
+                    </div>
+
+
+                    <form id="todoForm">
+
+
+                        <div class="inputGroup">
+
+                            <label>Task Title</label>
+
+                            <input type="text" id="todoTitle" placeholder="Enter your task">
+
+                        </div>
+
+
+
+                        <div class="inputGroup">
+
+                            <label>Description</label>
+
+                            <textarea id="todoDescription" placeholder="Write something..."></textarea>
+
+                        </div>
+
+
+
+
+                        <div class="row">
+
+                            <div class="inputGroup">
+
+                                <label>Date</label>
+
+                                <input type="date" id="todoDate">
+
+                            </div>
+
+
+
+                            <div class="inputGroup">
+
+                                <label>Priority</label>
+
+                                <select id="priority">
+
+                                    <option value="High">
+                                        🔥 High
+                                    </option>
+
+                                    <option value="Medium">
+                                        ⚡ Medium
+                                    </option>
+
+                                    <option value="Low">
+                                        🌱 Low
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+
+
+
+                        <div class="row">
+
+                            <div class="inputGroup">
+
+                                <label>Start Time</label>
+
+                                <input type="time" id="startTime">
+
+                            </div>
+
+
+
+                            <div class="inputGroup">
+
+                                <label>End Time</label>
+
+                                <input type="time" id="endTime">
+
+                            </div>
+
+                        </div>
+
+
+
+
+
+
+                        <div class="inputGroup">
+
+                            <label>Category</label>
+
+                            <select id="category">
+
+                                <option>💻 Work</option>
+                                <option>📚 Study</option>
+                                <option>🏋️ Health</option>
+                                <option>🏠 Personal</option>
+
+                            </select>
+
+                        </div>
+
+
+
+
+                        <button class="addTodoBtn">
+
+                            Add Todo 🚀
+
+                        </button>
+
+
+                    </form>
+
+
+                </div>
+
+            </div>
+            <!-- Goal Popup -->
+            <div class="goal_popup">
+
+                <form id="goalForm">
+
+                    <div class="goal_header">
+
+                        <h2>🎯 Set Today's Goal</h2>
+
+                        <button type="button" class="goal_closeBtn">
+                            ✕
+                        </button>
+
+                    </div>
+
+                    <div class="goal_input">
+
+                        <label>Goal Title</label>
+
+                        <input type="text" id="goalTitle" placeholder="Example: Complete JavaScript Dashboard"
+                            maxlength="100" required>
+
+                    </div>
+
+                    <div class="goal_input">
+
+                        <label>Goal Description (Optional)</label>
+
+                        <textarea id="goalDescription" rows="4" placeholder="Write today's objective..."></textarea>
+
+                    </div>
+
+                    <button type="submit" class="saveGoalBtn">
+                        🎯 Save Goal
+                    </button>
+
+                </form>
+
+            </div>
+            <div class="motivation">
+
+                <h2>💡 Daily Motivation</h2>
+
+                <div class="quoteCard">
+
+                    <p id="quoteText">
+                        Loading today's motivation...
+                    </p>
+
+                    <span id="quoteAuthor">
+                        -
+                    </span>
+
+                </div>
+
+            </div>
+
+            <section data-display="flex" id="dashboard">
+
+                <!-- Daily Planner -->
+                <div id="daily_planer">
+
+                    <!-- <h2>📅 Daily Planner</h2>
+
+                    <div class="planner_empty">
+
+                        <h3>No Planner For Today</h3>
+
+                        <p>
+                            You don't have any planner for today.
+                        </p>
+
+                        <button class="add_planner_btn">
+                            + Add Planner
+                        </button>
+
+                    </div> -->
+
+                    <!-- <div class="planner_data">
+
+                        <h3 class="planner_title">
+                            Complete JavaScript Project
+                        </h3>
+
+                        <p class="planner_desc">
+                            Finish Todo, Pomodoro and Daily Planner Module.
+                        </p>
+
+                        <div class="planner_time">
+
+                            <span>📅 08 Jul 2026</span>
+
+                            <span>⏰ 09:00 AM - 05:00 PM</span>
+
+                        </div>
+
+                        <div class="planner_bottom">
+
+                            <span class="priority high">
+                                High Priority
+                            </span>
+
+                            <span class="status">
+                                Pending
+                            </span>
+
+                        </div>
+
+                    </div> -->
+
+                </div>
+
+                <!-- Pomodoro Timer -->
+                <div id="pomodoro_timer">
+
+                    <h2>⏱ Pomodoro</h2>
+
+                    <h1>
+                        <span>25</span>:<span>00</span>:<span>00</span>
+                    </h1>
+
+                    <p>Focus Mode</p>
+
+                    <button class="pomodoro_btn">Start</button>
+                    <div>
+                        <button type="button" class="pomodoro_histry">View Histry</button>
+                    </div>
+
+
+                </div>
+
+
+                <!-- Weather -->
+                <div class="weather">
+
+                    <h2 class="city">Loading...</h2>
+                    <h2 class="time">Loading...</h2>
+
+                    <h1>
+                        <span class="temp"></span> °C
+                    </h1>
+
+                    <p class="weather_type"></p>
+
+                    <p>
+                        Humidity:
+                        <span class="humidity"></span> %
+                    </p>
+
+                </div>
+
+
+                <!-- Todo -->
+                <div id="todos">
+
+                    <!-- <h2>📝 Todo List</h2>
+
+                    <div class="todoEmpty">
+
+                        <h3>Add Your First Task</h3>
+
+                        <p>
+                            Organize your day by creating tasks and stay productive.
+                        </p>
+
+                        <button class="addtodo_popup">
+                            + Add Todo
+                        </button>
+
+                    </div> -->
+
+                </div>
+
+
+                <!-- Daily Goal -->
+                <div id="daily_goal">
+
+                    <div class="goal_top">
+
+                        <div>
+                            <h2>🎯 Today's Goal</h2>
+                            <p id="goalDate">Today</p>
+                        </div>
+
+                        <button class="setGoalBtn">
+                            + Set Goal
+                        </button>
+
+                    </div>
+
+                    <!-- Goal Title -->
+                    <div class="goal_title_box">
+
+                        <h3 id="dashboardGoalTitle">
+                            No Goal Set
+                        </h3>
+
+                        <p id="goalDescription">
+                            Start by setting today's main objective.
+                        </p>
+
+                    </div>
+
+                    <!-- Progress -->
+
+                    <div class="goal_progress">
+
+                        <div id="goalProgressBar"></div>
+
+                    </div>
+
+                    <div class="goal_percent_box">
+
+                        <h1 id="goalPercent">0%</h1>
+
+                        <span class="goal_status">
+                            Not Started
+                        </span>
+
+                    </div>
+
+                    <!-- Todo Progress -->
+
+                    <div class="goal_task_box">
+
+                        <div class="goal_item">
+
+                            <div>
+                                <h4>📝 Todo Progress</h4>
+                                <p>Today's Todos</p>
+                            </div>
+
+                            <strong>
+                                <span id="goalCompletedTodo">0</span> /
+                                <span id="goalTotalTodo">0</span>
+                            </strong>
+
+                        </div>
+
+                        <div class="goal_item">
+
+                            <div>
+                                <h4>📅 Planner Progress</h4>
+                                <p>Today's Planner</p>
+                            </div>
+
+                            <strong>
+                                <span id="goalCompletedPlanner">0</span> /
+                                <span id="goalTotalPlanner">0</span>
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Setting -->
+                <div id="setting">
+
+                    <h2>⚙ Settings</h2>
+                    <div id="themediv">
+
+                        <h3>
+                            Change Theme
+                        </h3>
+                        <select name="" id="theme">
+
+                            <option value="light" id="light">Light</option>
+                            <option value="dark" id="dark">Dark</option>
+                            <option value="warm" id="warm">Warm</option>
+                            <option value="auto" id="auto">Auto</option>
+                        </select>
+
+
+                    </div>
+                    <p>Customize your workspace and preferences.</p>
+
+                    <button class="gotoSettingBtn">
+                        ⚙ Go to Settings
+                    </button>
+
+                </div>
+
+
+            </section>
+            <section data-display="block" id="dailyplanersection">
+
+                <div class="planner_header">
+                    <div>
+                        <h1>📅 Daily Planner</h1>
+                        <p>Manage your daily tasks and focus goals</p>
+                    </div>
+
+                    <button class="add_planner_btn">+ Add Planner</button>
+                </div>
+
+
+                <div class="planner_cards">
+                    <!-- <div class="planner_card">
+
+                        <div class="planner_top">
+
+                            <h2>Complete JavaScript Project</h2>
+                            <span class="priority low">Low</span>
+
+                        </div>
+                        <p class="planner_desc">
+                            Complete DOM and LocalStorage project
+                        </p>
+
+                        <div class="planner_time">
+                            <span>📅 2026-07-10</span>
+                            <span>⏰ 10:10 - 22:10</span>
+                        </div>
+
+                        <div class="planner_action">
+                            <button class="complete_btn">Complete</button>
+                            <div>
+                                <button class="edit_btn">✏</button>
+                                <button class="delete_btn">🗑</button>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </section>
+
+            <section id="todosection" data-display="block">
+
+                <div class="todoHeader">
+
+                    <h2>Todo List</h2>
+
+                    <button class="addtodo_popup addTodoBtn">
+                        + Add Todo
+                    </button>
+
+                </div>
+
+                <div id="todoList"></div>
+
+            </section>
+
+            <section data-display="block" id="pomodorosection">
+
+                <div class="pomodoro_header">
+
+                    <div>
+                        <h1> Pomodoro History</h1>
+                        <p>Your focus sessions record</p>
+                    </div>
+                    <div>
+                        <h3 class="totalsession">Total Sessions:
+                            <span class="total_session">0</span>
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div class="pomodoro_history_box">
+
+
+
+                </div>
+
+
+            </section>
+
+            <section data-display="block" id="dailygoalsection">
+
+                <div class="goal_header">
+
+                    <h1>
+                        🎯 Today's Goal
+                    </h1>
+
+                     <button class="setGoalBtn">
+                            + Set Goal
+                        </button>
+
+                </div>
+
+                <div class="goal_details">
+
+                    <h2 id="goalTitle">
+                        No Goal Set
+                    </h2>
+
+                    <p id="goalDescription">
+                        Set today's main objective.
+                    </p>
+
+                    <div class="goal_progress">
+
+                        <div id="goalSectionBar"></div>
+
+                    </div>
+
+                    <h3 id="goalSectionPercent">
+
+                        0%
+
+                    </h3>
+
+                </div>
+
+                <div class="goal_stats">
+
+                    <div class="goal_stat_card">
+
+                        <h2 id="goalCompletedCount">
+
+                            0
+
+                        </h2>
+
+                        <p>
+
+                            Completed
+
+                        </p>
+
+                    </div>
+
+                    <div class="goal_stat_card">
+
+                        <h2 id="goalPendingCount">
+
+                            0
+
+                        </h2>
+
+                        <p>
+
+                            Pending
+
+                        </p>
+
+                    </div>
+
+                    <div class="goal_stat_card">
+
+                        <h2 id="goalTotalCount">
+
+                            0
+
+                        </h2>
+
+                        <p>
+
+                            Total Tasks
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="goal_breakdown">
+
+                    <h2>
+
+                        Progress Details
+
+                    </h2>
+
+                    <div class="goal_item">
+
+                        <span>
+
+                            Todo
+
+                        </span>
+
+                        <span id="todoProgress">
+
+                            0 / 0
+
+                        </span>
+
+                    </div>
+
+                    <div class="goal_item">
+
+                        <span>
+
+                            Planner
+
+                        </span>
+
+                        <span id="plannerProgress">
+
+                            0 / 0
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section data-display="block" id="settingsection">
+
+                <div class="setting_header">
+
+                    <h1>⚙ Settings</h1>
+
+                    <p>
+                        Manage your account information and personalize your workspace.
+                    </p>
+
+                </div>
+
+                <div class="setting_container">
+
+                    <!-- <form id="settingForm">
+
+            <h2>👤 Profile Information</h2>
+
+            <div class="setting_grid">
+
+                <div class="setting_input">
+
+                    <label>First Name</label>
+
+                    <input
+                        type="text"
+                        name="firstName"
+                        placeholder="Rahul">
+
+                </div>
+
+                <div class="setting_input">
+
+                    <label>Last Name</label>
+
+                    <input
+                        type="text"
+                        name="lastName"
+                        placeholder="Sharma">
+
+                </div>
+
+                <div class="setting_input">
+
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="rahul123">
+
+                </div>
+
+                <div class="setting_input">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="example@gmail.com">
+
+                </div>
+
+                <div class="setting_input">
+
+                    <label>Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        name="mobile"
+                        placeholder="+91 9876543210">
+
+                </div>
+
+                <div class="setting_input">
+
+                    <label>Date of Birth</label>
+
+                    <input
+                        type="date"
+                        name="dob">
+
+                </div>
+
+            </div>
+
+            <div class="setting_input">
+
+                <label>About Yourself</label>
+
+                <textarea
+                    rows="5"
+                    name="about"
+                    placeholder="Write something about yourself..."></textarea>
+
+            </div>
+
+            <button class="saveSettingBtn">
+
+                💾 Save Changes
+
+            </button>
+
+        </form> -->
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
